@@ -4,10 +4,38 @@
 		<title>Hi, I'm Dylan</title>
 		<link>dylansh.dev/rss.xml</link>
 		<description>Feed description here</description>
-		<lastBuildDate>Tue, 02 Jun 2026 21:09:14 +0000</lastBuildDate>
-		<pubDate>Tue, 02 Jun 2026 21:09:14 +0000</pubDate>
+		<lastBuildDate>Thu, 27 Aug 2026 22:39:19 +0000</lastBuildDate>
+		<pubDate>Thu, 27 Aug 2026 22:39:19 +0000</pubDate>
 		<generator>Custom RSS Generator</generator>
 		<ttl>1800</ttl>
+		<item>
+			<title>Working on a minimal config</title>
+			<description>&lt;h1 id=&quot;workingonaminimalconfig&quot;&gt;Working on a minimal config&lt;/h1&gt;
+
+&lt;p&gt;2026&amp;#8211;06&amp;#8211;04&lt;/p&gt;
+
+&lt;p&gt;My work this Summer is at a company that provides low latency capital market
+infrastructure. As a result they have very severe rules and security around
+plugins, con figs, and personal tooling. So this means that all development must
+happen on VM&amp;#8217;s running on local servers and nothing can leave the local network.&lt;/p&gt;
+
+&lt;p&gt;Unfortunately this means by beautiful &lt;a href=&quot;/Tmux-Sessionizer&quot;&gt;standard work flow&lt;/a&gt;
+wasn&amp;#8217;t really an option. Especially as the old Ubuntu20 VMs didn&amp;#8217;t even have lua
+interpreters. As a result, I needed to switch back to a very stripped down vimrc
+to do all my development work. Here I would learn some lessons about minimal
+tool chains I would bring back out into my main workflow.&lt;/p&gt;
+
+&lt;h2 id=&quot;vim&quot;&gt;Vim&lt;/h2&gt;
+
+&lt;p&gt;I was able to get a Vim 8.9 binary from a coworker, he had also gotten a couple
+configured plugins such as &lt;a href=&quot;https://github.com/ycm-core/YouCompleteMe&quot;&gt;YCM&lt;/a&gt; and
+Doxygen which allowed for some scaffolding for some additional vimscript
+pluggins I wrote that allowed for simple integration between tmux and vim for
+compilation.&lt;/p&gt;</description>
+			<link>dylansh.dev/working-minimally</link>
+			<guid isPermaLink="false">dylansh.dev/working-minimally</guid>
+			<pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
+		</item>
 		<item>
 			<title>Workflow discussion</title>
 			<description>&lt;h1 id=&quot;workflowdiscussion&quot;&gt;Workflow discussion&lt;/h1&gt;
@@ -88,6 +116,19 @@ Whenever I wanted to test another change or breakout window it would require ton
 			<link>dylansh.dev/Workflow-Discussion</link>
 			<guid isPermaLink="false">dylansh.dev/Workflow-Discussion</guid>
 			<pubDate>Sun, 12 Apr 2026 00:00:00 +0000</pubDate>
+		</item>
+		<item>
+			<title>Trying Nix</title>
+			<description>&lt;h1 id=&quot;tryingnix&quot;&gt;Trying Nix&lt;/h1&gt;
+
+&lt;p&gt;2026&amp;#8211;07&amp;#8211;07&lt;/p&gt;
+
+&lt;h2 id=&quot;nixsocool&quot;&gt;Nix so cool&lt;/h2&gt;
+
+&lt;p&gt;Nothing better!&lt;/p&gt;</description>
+			<link>dylansh.dev/trying-nix</link>
+			<guid isPermaLink="false">dylansh.dev/trying-nix</guid>
+			<pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate>
 		</item>
 		<item>
 			<title>Tmux sessionizing</title>
