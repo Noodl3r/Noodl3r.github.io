@@ -1,4 +1,4 @@
-.PHONE: build clean serve
+.PHONY: build clean serve watch
 
 build:
 	mkdir -p build
