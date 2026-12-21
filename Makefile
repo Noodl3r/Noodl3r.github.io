@@ -1,25 +1,23 @@
 .PHONY: build clean serve watch
 
 build:
-	mkdir -p build
 	sh ./barf
-	rsync -r public/ build/public
+	rsync -a public/ build/public/
+	cp CNAME build/
 
 clean:
-	rm -rf build/*
+	rm -rf build
 
 serve: build
 	python3 -m http.server 8000 --directory build
 
-watch:
-	@echo "Starting local webserver on http://localhost:8000..."
-	python3 -m http.server 8000 --directory build/ & \
-	server_pid=$$! ; \
-	\
-	trap "echo '\nStopping server...'; kill $$server_pid 2>/dev/null; exit" INT TERM; \
-	\
-	(sleep 1 && firefox http://localhost:8000) & \
-	\
+watch: build
+	@echo "Serving website at http://localhost:8000"
+	@python3 -m http.server 8000 --directory build & \
+	server_pid=$$!; \
+	trap 'kill $$server_pid 2>/dev/null' EXIT; \
+	trap 'exit 0' INT TERM; \
 	while true; do \
-		ls -d .git/* * posts/* pages/* header.html 2>/dev/null | entr -cd make build-local ;\
+		find index.md header.html footer.html barf Makefile CNAME \
+			pages posts public -type f | entr -d make build; \
 	done
