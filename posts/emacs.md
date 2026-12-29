@@ -18,3 +18,6 @@ Emacs is likely the oldest piece of actively maintained software still in common
 
 Emacs as a result of this extensibility has a lot of really cool features, it's able to do many things that isn't really possible in native neovim, like rendering images, cleanly performing inline substitution of text and integrating with other services like email. So I figured I may as well try it. Nix also has a very clean solution to emacs, offering a clean and simple unrolled option for Doom Emacs[^2].
 [^2]: Doom emacs is basically a preset of emacs that primarily offers vim modes and a couple useful preconfigurations.
+
+## Looking forward
+I've been using emacs for a couple weeks now, and it was initially quite hard to learn the elisp necessary to write small macros etc, it all eventually worked itself out. Now, most my development is happening within Doom Emacs and I hope to upload some videos describing the development experience, especially as I have learnt to integrate agentic programming into the development work.
