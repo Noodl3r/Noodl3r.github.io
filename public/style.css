@@ -38,7 +38,21 @@ nav {
   margin-bottom: 2rem;
   padding: 1rem 0;
   display: flex;
+  align-items: center;
   gap: 1.5rem;
+}
+
+nav a.logo {
+  display: flex;
+  align-items: center;
+}
+
+nav a.logo img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  max-width: none;
 }
 
 nav a {
