@@ -10,6 +10,14 @@ I've used Debian for about 3 years continuously with small periods of distrohopp
 - The inability to bounce configs between devices.
   - As all imperative[^1] systems are, they generally require bash scripts, exported package lists, or other bandaid solutions when bringing up a device.
 [^1]: Well well well.
-- The incredibly old package management system (apt).
-        - Yes I know there are PPA's that can alleviate this problem, but apt is so decrepit, that it still [doens't evn have a zig compilier.](https://packages.debian.org/search?keywords=zig&searchon=names&suite=all&section=all&pow_referer=)
-        - This leads to huge issues, with needing to manually download everything off git then manually manage all the dependencies. This then leads to dependency hell between globally managed packages.
+- The incredibly old package management system (apt). This has two main problems
+  - Extremely old pacages
+    - Yes I know there are PPA's that can alleviate this problem, but apt is so decrepit, that it still [doens't evn have a zig compilier.](https://packages.debian.org/search?keywords=zig&searchon=names&suite=all&section=all&pow_referer=)
+- Global package management
+  - This is alleviated with things like pip venvs, externrc's, crates, etc. However, these solutions do not promise hermetic isolation like...
+
+# Nix!
+So what is Nix? Nix is a declarative package management system defined by the use of the Nix programming language. With Nix, you can declare the exact configuration you'd want across multiple configuration languages and styles, and these configs are built automatically for you. Notably this means you gain a few advantages over traditional configuration mechanisms.
+- All configuration can be done directly in nix. This means you don't usually need to learn to specific toml, config DSLs, or lua to configure your programs. This isn't exactly always true, as you can see with my doom emacs config, but for most things it's very easy and possible.
+- All configuration is centralized in a clearly version controllable block. This is also possible with things like [GNU Stow](https://www.gnu.org/software/stow/),  but a lot of these are very bandaged and improperly maintained. By centralizing all configs, it's obviously much easier to move stuff around between different computers and you can put everything into a singular git repo without needing submodules or anything.
+- Nix's flake system allows for entirely hermetic package management. This means you can have as many versions of GCC installed, as you'd like, and a flake's lock file in a specific repo can direct the version of gcc your program compiles with. This is incredibly useful because it allows you to package entire projects as part of your development experiment. This means it's literally impossible to drift dependencies with other nix using developers on a project, solving a whole branch of issues.
