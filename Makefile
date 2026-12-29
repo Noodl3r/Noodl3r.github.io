@@ -18,6 +18,6 @@ watch: build
 	trap 'kill $$server_pid 2>/dev/null' EXIT; \
 	trap 'exit 0' INT TERM; \
 	while true; do \
-		find index.md header.html footer.html barf Makefile CNAME \
-			pages posts public -type f | entr -d make build; \
+		find index.md projects.md header.html footer.html barf Makefile CNAME \
+			pages posts projects public -type f | entr -d make build; \
 	done
