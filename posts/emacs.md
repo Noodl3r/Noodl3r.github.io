@@ -1,4 +1,5 @@
 # Leaving Vim for Emacs
+
 2026-12-01
 
 ## Why?
