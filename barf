@@ -18,6 +18,12 @@ set -eu
 MARKDOWN=multimarkdown
 IFS='	'
 
+# MultiMarkdown requires 4 spaces per nested list level. Double the leading
+# indentation on list items so 2-space-indented lists nest correctly too.
+render_markdown() {
+	sed -E 's/^([[:space:]]+)([-*+]|[0-9]+\.) /\1\1\2 /' "$1" | $MARKDOWN
+}
+
 # Create tab separated file with filename, title, creation date, last update
 index_tsv() {
 	for f in "$1"/*.md
@@ -34,7 +40,7 @@ index_html() {
 	sed "s/{{TITLE}}/$title/" header.html
 
 	# Intro text
-	$MARKDOWN index.md
+	render_markdown index.md
 
 	echo "<ul>"
 
@@ -57,7 +63,7 @@ projects_index_html() {
 	sed "s/{{TITLE}}/$title/" header.html
 
 	# Intro text
-	$MARKDOWN projects.md
+	render_markdown projects.md
 
 	echo "<ul>"
 
@@ -92,7 +98,7 @@ EOF
 
 	while read -r f title created; do
 
-		content=$($MARKDOWN "$f" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g; s/'"'"'/\&#39;/g')
+		content=$(render_markdown "$f" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g; s/'"'"'/\&#39;/g')
 		post_link=$(echo "$f" | sed -E 's|posts/(.*).md|\1|')
 		basic_date=$(echo $(head -3 "$f" | tail -1))
 		published_date=$(date -d $basic_date -u +%Y-%m-%dT10:%M:%SZ)
@@ -130,7 +136,7 @@ rss_xml() {
 EOF
 
 	while read -r f title created; do
-		content=$($MARKDOWN "$f" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g; s/'"'"'/\&#39;/g')
+		content=$(render_markdown "$f" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g; s/'"'"'/\&#39;/g')
 		post_link=$(echo "$f" | sed -E 's|posts/(.*).md|\1|')
 		basic_date=$(echo $(head -3 "$f" | tail -1))
 		published_date=$(date -d "$basic_date" -u +"%a, %d %b %Y %H:%M:%S %z")
@@ -156,8 +162,8 @@ write_page() {
 	target=$(echo "$filename" | sed -r 's|^projects/(.*)\.md|build/projects/\1/index.html|; t; s|^[^/]+/(.*)\.md|build/\1/index.html|')
 	mkdir -p "$(dirname "$target")"
 
-	$MARKDOWN "$filename" | \
-		cat header.html - |\
+	render_markdown "$filename" | \
+		cat header.html - |
 		sed "s|{{TITLE}}|$title|" \
 		> "$target" && cat footer.html >> "$target"
 }

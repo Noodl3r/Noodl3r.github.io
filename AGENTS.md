@@ -97,6 +97,10 @@ Body markdown follows...
 - Line 2: blank line.
 - Line 3: date in `YYYY-MM-DD` format.
 - Deviating from this breaks titles, sorting, or feed dates.
+- Nested list items: `render_markdown()` in `barf` doubles leading
+  indentation on list lines because MultiMarkdown needs 4 spaces per nesting
+  level, so 2-space-indented `-`/`*`/`+`/numbered lists render as nested
+  lists. All Markdown rendering should go through `render_markdown`.
 
 To add a post: create `posts/My-Post.md` following the convention above.
 The URL will be `/My-Post/`. To add a project: create `projects/name.md`
