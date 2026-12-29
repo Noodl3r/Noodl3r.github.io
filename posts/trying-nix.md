@@ -8,4 +8,5 @@ I've used Debian for about 3 years continuously with small periods of distrohopp
 - The inability to bounce configs between devices.
   - As all imperative[^1] systems are, they generally require bash scripts, exported package lists, or other bandaid solutions when bringing up a device.
 [^1]: Well well well.
-- The incredibly old packages
+- The incredibly old packages repo (apt).
+        - Yes I know there are PPA's that can alleviate this problem, but apt is so decrepit, that it still [doens't evn have a zig compilier](https://packages.debian.org/search?keywords=zig&searchon=names&suite=all&section=all&pow_referer=)
