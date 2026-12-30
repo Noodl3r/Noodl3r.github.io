@@ -162,15 +162,37 @@ nav a:not(.logo).active:focus-visible {
   border-color: var(--accent);
 }
 
+/* Tables: centered by default, with a horizontal scroll fallback on narrow
+   screens. `display: block` turns the table into a scroll container while
+   its rows still lay out as a table; `fit-content` keeps it shrink-wrapped
+   and centered when it fits. */
 table {
-    margin-left: auto;
-    margin-right: auto;
-    border-collapse: collapse;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem auto;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
 }
 
 th,
 td {
-    padding: 0.25rem 0.5rem;
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--surface);
 }
 
 ul,
