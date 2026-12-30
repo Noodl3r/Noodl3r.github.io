@@ -1,12 +1,7 @@
 <footer class="statusline" role="contentinfo">
   <span class="status-left">[dylansh.dev]</span>
 
-  <span class="status-windows" aria-label="Site navigation">
-    <a href="/" data-window="home">1:home</a>
-    <a href="/projects" data-window="projects">2:projects</a>
-    <a href="/opinions" data-window="opinions">3:opinions</a>
-    <a href="/about" data-window="about">4:about</a>
-  </span>
+  <span class="status-current" id="status-current" aria-label="Current location">~</span>
 
   <span class="status-right">
     <span class="status-webring">
@@ -14,50 +9,28 @@
       <a href="https://ring.liampas.ca/" aria-label="Webring">^</a>
       <a href="https://ring.liampas.ca/right" aria-label="Next site in webring">&rarr;</a>
     </span>
-    <span class="status-sep">|</span>
-    <span id="status-clock"></span>
   </span>
 </footer>
 
 <script>
   (function () {
     var path = location.pathname.replace(/\/+$/, "") || "/";
-    var first = path.split("/").filter(Boolean)[0] || "home";
-
-    // Light up the matching window; posts and other root-level pages fall back to home.
-    var active = "home";
-    var windows = document.querySelectorAll(".status-windows a[data-window]");
-    for (var i = 0; i < windows.length; i++) {
-      var name = windows[i].getAttribute("data-window");
-      if (name === first) active = name;
-    }
-    for (var j = 0; j < windows.length; j++) {
-      if (windows[j].getAttribute("data-window") === active) {
-        windows[j].classList.add("active");
-        windows[j].setAttribute("aria-current", "page");
-      }
-    }
+    var parts = path.split("/").filter(Boolean);
+    var navLinks = document.querySelectorAll("nav a[href]:not(.logo)");
 
     // Highlight the matching link in the header nav.
-    var navLinks = document.querySelectorAll("nav a[href]");
-    for (var k = 0; k < navLinks.length; k++) {
-      var href = navLinks[k].getAttribute("href").replace(/\/+$/, "") || "/";
+    for (var i = 0; i < navLinks.length; i++) {
+      var href = navLinks[i].getAttribute("href").replace(/\/+$/, "") || "/";
       if (href === path || (href !== "/" && path.indexOf(href + "/") === 0)) {
-        navLinks[k].classList.add("active");
-        navLinks[k].setAttribute("aria-current", "page");
+        navLinks[i].classList.add("active");
+        navLinks[i].setAttribute("aria-current", "page");
       }
     }
 
-    // Live clock in the right side of the status line.
-    var clockEl = document.getElementById("status-clock");
-    function tick() {
-      if (!clockEl) return;
-      var d = new Date();
-      var hh = String(d.getHours()).padStart(2, "0");
-      var mm = String(d.getMinutes()).padStart(2, "0");
-      clockEl.textContent = hh + ":" + mm;
+    // Show the current path in the status line, like a shell prompt.
+    var currentEl = document.getElementById("status-current");
+    if (currentEl) {
+      currentEl.textContent = parts.length ? "~/" + parts.join("/") : "~";
     }
-    tick();
-    setInterval(tick, 15000);
   })();
 </script>

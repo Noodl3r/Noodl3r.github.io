@@ -1,3 +1,3 @@
 # A list of my opinions
 
-Here's what I think :
+This is a (eventually) large list that describes all the things that I believe.
