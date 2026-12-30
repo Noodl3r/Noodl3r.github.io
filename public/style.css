@@ -4,6 +4,25 @@
 
 :root {
   color-scheme: light dark;
+
+  /* Terminal palette, with the accent matching the D monogram (#8CE476). */
+  --bg: #0d100e;
+  --surface: #141915;
+  --text: #d7ddd8;
+  --muted: #7e8b81;
+  --border: #273029;
+  --accent: #8ce476;
+  --accent-ink: #0d100e;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -13,7 +32,27 @@ body {
   line-height: 1.4;
   margin: 0 auto;
   max-width: 750px;
-  padding: 1rem;
+  min-height: 100vh;
+  padding: 1rem 1rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 0.15em;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline solid var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
 }
 
 img {
@@ -24,10 +63,36 @@ img {
 }
 
 pre {
-  border: 1px solid;
+  border: 1px solid var(--border);
+  background: var(--surface);
   overflow: auto;
   padding: 5px;
 }
+
+code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.05rem 0.25rem;
+}
+
+pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+blockquote {
+  border-left: 2px solid var(--border);
+  margin-left: 0;
+  padding-left: 0.75rem;
+  color: var(--muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
 .footnotes {
   font-size: 90%;
   opacity: 0.85;
@@ -39,12 +104,13 @@ nav {
   padding: 1rem 0;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 nav a.logo {
   display: flex;
   align-items: center;
+  margin-right: 0.25rem;
 }
 
 nav a.logo img {
@@ -53,15 +119,47 @@ nav a.logo img {
   height: 28px;
   margin: 0;
   max-width: none;
+  transition: filter 120ms ease;
 }
 
-nav a {
-  color: var(--muted);
+nav a.logo:hover {
   text-decoration: none;
 }
 
-nav a:hover {
-  color: var(--text);
+nav a.logo:hover img,
+nav a.logo:focus-visible img {
+  filter: drop-shadow(0 0 5px var(--accent));
+}
+
+nav a:not(.logo) {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+nav a:not(.logo):hover,
+nav a:not(.logo):focus-visible {
+  color: var(--accent-ink);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+nav a:not(.logo).active {
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+nav a:not(.logo).active:hover,
+nav a:not(.logo).active:focus-visible {
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 table {
@@ -73,21 +171,113 @@ table {
 th,
 td {
     padding: 0.25rem 0.5rem;
-} 
+}
+
 ul,
 ol{
     padding-left: 1.25rem;
     margin-left: 0;
 }
+
 li{
     margin: 0.25rem 0;
 }
 
-
-.webring {
-  text-align: center;
-  margin-top: 0.75rem;
-  opacity: 0.8;
-  font-size: 0.9rem;
+/* tmux-style status line */
+.statusline {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
+.statusline a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0 0.25rem;
+  border-radius: 2px;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.statusline a:hover,
+.statusline a:focus-visible {
+  color: var(--accent-ink);
+  background-color: var(--accent);
+  text-decoration: none;
+}
+
+.status-left {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.status-windows {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.status-windows a {
+  flex-shrink: 0;
+}
+
+.status-windows a.active {
+  color: var(--accent-ink);
+  background-color: var(--accent);
+}
+
+.status-webring {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.status-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  white-space: nowrap;
+}
+
+.status-sep {
+  color: var(--border);
+  padding: 0 0.2rem;
+}
+
+@media (max-width: 560px) {
+  .statusline {
+    gap: 0.35rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  /* The webring is the first thing to go when space runs out. */
+  .status-webring,
+  .status-right .status-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 330px) {
+  #status-clock {
+    display: none;
+  }
+}

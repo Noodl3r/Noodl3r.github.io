@@ -1,19 +1,63 @@
-<footer role="contentinfo">
-  <!-- <hr /> -->
-  <!-- <h3 id="menu">Menu Navigation</h3> -->
-  <!-- <ul> -->
-  <!--   <li><a href="/">Home</a></li> -->
-  <!--   <li><a href="/about">About</a></li> -->
-  <!--   <li><a href="/websites">Websites</a></li> -->
-  <!--   <li><a href="https://git.sr.ht/~bt/barf">Source Code</a></li> -->
-  <!-- </ul> -->
-  <div class="webring">
-  <small>
-      Built with <a href="https://barf.btxx.org">barf</a> under <a href="https://mit-license.org/">MIT License</a>.
-  </small>
-  <br>
-  <a href="https://ring.liampas.ca/left">←</a>
-  <a href="https://ring.liampas.ca/">webring</a>
-  <a href="https://ring.liampas.ca/right">→</a>
-</div>
+<footer class="statusline" role="contentinfo">
+  <span class="status-left">[dylansh.dev]</span>
+
+  <span class="status-windows" aria-label="Site navigation">
+    <a href="/" data-window="home">1:home</a>
+    <a href="/projects" data-window="projects">2:projects</a>
+    <a href="/opinions" data-window="opinions">3:opinions</a>
+    <a href="/about" data-window="about">4:about</a>
+  </span>
+
+  <span class="status-right">
+    <span class="status-webring">
+      <a href="https://ring.liampas.ca/left" aria-label="Previous site in webring">&larr;</a>
+      <a href="https://ring.liampas.ca/" aria-label="Webring">^</a>
+      <a href="https://ring.liampas.ca/right" aria-label="Next site in webring">&rarr;</a>
+    </span>
+    <span class="status-sep">|</span>
+    <span id="status-clock"></span>
+  </span>
 </footer>
+
+<script>
+  (function () {
+    var path = location.pathname.replace(/\/+$/, "") || "/";
+    var first = path.split("/").filter(Boolean)[0] || "home";
+
+    // Light up the matching window; posts and other root-level pages fall back to home.
+    var active = "home";
+    var windows = document.querySelectorAll(".status-windows a[data-window]");
+    for (var i = 0; i < windows.length; i++) {
+      var name = windows[i].getAttribute("data-window");
+      if (name === first) active = name;
+    }
+    for (var j = 0; j < windows.length; j++) {
+      if (windows[j].getAttribute("data-window") === active) {
+        windows[j].classList.add("active");
+        windows[j].setAttribute("aria-current", "page");
+      }
+    }
+
+    // Highlight the matching link in the header nav.
+    var navLinks = document.querySelectorAll("nav a[href]");
+    for (var k = 0; k < navLinks.length; k++) {
+      var href = navLinks[k].getAttribute("href").replace(/\/+$/, "") || "/";
+      if (href === path || (href !== "/" && path.indexOf(href + "/") === 0)) {
+        navLinks[k].classList.add("active");
+        navLinks[k].setAttribute("aria-current", "page");
+      }
+    }
+
+    // Live clock in the right side of the status line.
+    var clockEl = document.getElementById("status-clock");
+    function tick() {
+      if (!clockEl) return;
+      var d = new Date();
+      var hh = String(d.getHours()).padStart(2, "0");
+      var mm = String(d.getMinutes()).padStart(2, "0");
+      clockEl.textContent = hh + ":" + mm;
+    }
+    tick();
+    setInterval(tick, 15000);
+  })();
+</script>

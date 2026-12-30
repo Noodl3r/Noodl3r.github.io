@@ -34,50 +34,48 @@ index_tsv() {
 	done
 }
 
-index_html() {
-	# Print header
-	title=$(sed -n '/^# /{s/# //p; q}' index.md)
+# Render a directory page: an intro markdown file followed by a list of
+# entries. Used for both the homepage (posts) and section indexes (projects,
+# opinions, ...).
+render_index() {
+	intro=$1
+	tsv=$2
+	link_prefix=$3
+
+	title=$(sed -n '/^# /{s/# //p; q}' "$intro")
 	sed "s/{{TITLE}}/$title/" header.html
 
-	# Intro text
-	render_markdown index.md
+	render_markdown "$intro"
 
 	echo "<ul>"
 
-	# Posts
 	while read -r f title created; do
-		link=$(echo "$f" | sed -E 's|.*/(.*).md|\1/|')
+		slug=$(echo "$f" | sed -E 's|.*/(.*).md|\1|')
 		created=$(echo $(head -3 "$f" | tail -1))
-		echo "<li>$created &middot; <a href=\"$link\">$title</a></li>"
-	done < "$1" | sort -r
+		echo "<li>$created &middot; <a href=\"$link_prefix$slug/\">$title</a></li>"
+	done < "$tsv" | sort -r
 
 	echo "</ul>"
 
-	# Print footer after post list
 	cat footer.html
 }
 
-projects_index_html() {
-	# Print header
-	title=$(sed -n '/^# /{s/# //p; q}' projects.md)
-	sed "s/{{TITLE}}/$title/" header.html
+index_html() {
+	render_index index.md "$1" "/"
+}
 
-	# Intro text
-	render_markdown projects.md
+# Build a directory-backed section (e.g. projects/, opinions/):
+# <section>.md is the intro and <section>/*.md are the entries.
+build_section() {
+	section=$1
 
-	echo "<ul>"
+	mkdir -p "build/$section"
+	index_tsv "$section" | sort -rt "	" -k 3 > "build/$section.tsv"
+	render_index "$section.md" "build/$section.tsv" "/$section/" > "build/$section/index.html"
 
-	# Projects
 	while read -r f title created; do
-		link=$(echo "$f" | sed -E 's|.*/(.*).md|/projects/\1/|')
-		created=$(echo $(head -3 "$f" | tail -1))
-		echo "<li>$created &middot; <a href=\"$link\">$title</a></li>"
-	done < "$1" | sort -r
-
-	echo "</ul>"
-
-	# Print footer after project list
-	cat footer.html
+		write_page "$f" "$title"
+	done < "build/$section.tsv"
 }
 
 atom_xml() {
@@ -159,7 +157,7 @@ EOF
 write_page() {
 	filename=$1
 	title=$2
-	target=$(echo "$filename" | sed -r 's|^projects/(.*)\.md|build/projects/\1/index.html|; t; s|^[^/]+/(.*)\.md|build/\1/index.html|')
+	target=$(echo "$filename" | sed -r 's@^(posts|pages)/(.*)\.md$@build/\2/index.html@; t; s@^([^/]+)/(.*)\.md$@build/\1/\2/index.html@')
 	mkdir -p "$(dirname "$target")"
 
 	render_markdown "$filename" | \
@@ -185,10 +183,14 @@ while read -r f title created; do
 	write_page "$f" "$title"
 done < build/pages.tsv
 
-# Projects
-mkdir -p build/projects
-index_tsv projects | sort -rt "	" -k 3 > build/projects.tsv
-projects_index_html build/projects.tsv > build/projects/index.html
-while read -r f title created; do
-	write_page "$f" "$title"
-done < build/projects.tsv
+# Directory-backed sections (projects, opinions, ...). Any top-level
+# <section>/ directory with a matching <section>.md intro page is built
+# automatically; its entries are linked at /<section>/<slug>/.
+for dir in */; do
+	section=${dir%/}
+	case "$section" in
+		posts|pages|public|build) continue ;;
+	esac
+	[ -f "$section.md" ] || continue
+	build_section "$section"
+done
