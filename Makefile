@@ -13,11 +13,19 @@ serve: build
 
 watch: build
 	@echo "Serving website at http://localhost:8000"
+	@echo "Watching for changes... (Ctrl-C to stop)"
 	@python3 -m http.server 8000 --directory build & \
 	server_pid=$$!; \
 	trap 'kill $$server_pid 2>/dev/null' EXIT; \
 	trap 'exit 0' INT TERM; \
 	while true; do \
-		find index.md projects.md header.html footer.html barf Makefile CNAME \
-			pages posts projects public -type f | entr -d make build; \
+		find . -type f \
+			-not -path './build/*' \
+			-not -path './.git/*' \
+			-not -path './.direnv/*' \
+			-not -path './.github/*' \
+			| entr -dpn $(MAKE) build; \
+		status=$$?; \
+		[ $$status -eq 0 ] && break; \
+		$(MAKE) build; \
 	done
