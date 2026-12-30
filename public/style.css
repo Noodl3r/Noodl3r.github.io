@@ -227,27 +227,21 @@ li{
   font-weight: 700;
 }
 
-.status-windows {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.15rem;
-  min-width: 0;
-}
-
-.status-windows a {
-  flex-shrink: 0;
-}
-
-.status-windows a.active {
-  color: var(--accent-ink);
-  background-color: var(--accent);
-}
-
 .status-webring {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
+}
+
+.status-current {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--accent);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
 }
 
 .status-right {
@@ -258,11 +252,6 @@ li{
   white-space: nowrap;
 }
 
-.status-sep {
-  color: var(--border);
-  padding: 0 0.2rem;
-}
-
 @media (max-width: 560px) {
   .statusline {
     gap: 0.35rem 0.6rem;
@@ -270,14 +259,7 @@ li{
   }
 
   /* The webring is the first thing to go when space runs out. */
-  .status-webring,
-  .status-right .status-sep {
-    display: none;
-  }
-}
-
-@media (max-width: 330px) {
-  #status-clock {
+  .status-webring {
     display: none;
   }
 }
