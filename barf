@@ -20,8 +20,11 @@ IFS='	'
 
 # MultiMarkdown requires 4 spaces per nested list level. Double the leading
 # indentation on list items so 2-space-indented lists nest correctly too.
+# MultiMarkdown has no task-list syntax, so turn `- [ ]` / `- [x]` items into
+# disabled HTML checkboxes after rendering.
 render_markdown() {
-	sed -E 's/^([[:space:]]+)([-*+]|[0-9]+\.) /\1\1\2 /' "$1" | $MARKDOWN
+	sed -E 's/^([[:space:]]+)([-*+]|[0-9]+\.) /\1\1\2 /' "$1" | $MARKDOWN | \
+		sed -E 's#^([[:space:]]*)<li>\[ \] #\1<li class="task-list-item" style="list-style: none; margin-left: -1.25rem; padding-left: 1.35em; text-indent: -1.35em;"><input type="checkbox" disabled style="width: 1em; height: 1em; margin: 0 0.35em 0 0;"> #; s#^([[:space:]]*)<li>\[[xX]\] #\1<li class="task-list-item" style="list-style: none; margin-left: -1.25rem; padding-left: 1.35em; text-indent: -1.35em;"><input type="checkbox" checked disabled style="width: 1em; height: 1em; margin: 0 0.35em 0 0;"> #'
 }
 
 # Create tab separated file with filename, title, creation date, last update

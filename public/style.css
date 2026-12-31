@@ -205,6 +205,24 @@ li{
     margin: 0.25rem 0;
 }
 
+li.task-list-item {
+    list-style: none;
+    margin-left: -1.25rem;
+    padding-left: 1.35em;
+    text-indent: -1.35em;
+}
+
+li.task-list-item input {
+    width: 1em;
+    height: 1em;
+    margin: 0 0.35em 0 0;
+}
+
+li.task-list-item ul,
+li.task-list-item ol {
+    text-indent: 0;
+}
+
 /* tmux-style status line */
 .statusline {
   position: fixed;
