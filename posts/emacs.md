@@ -1,6 +1,6 @@
 # Leaving Vim for Emacs
 
-2026-12-01
+2026-11-02
 
 ## Why?
 I've used Vim for multiple years for all my text editing. Whether it be programming, note-taking, this silly blog, or everything in between. I loved how minimal and snappy Vim was in comparison to the slow juggernauts of IDEs or word processors. Vim motions were also an undeniably amazing help for development and work. I still believe it's entirely impossible and unreasonable to work with text in any way other than Vim motions, except for that one thing[^1].
